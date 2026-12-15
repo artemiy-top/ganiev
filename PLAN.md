@@ -37,3 +37,10 @@
     Создание скрипта-установщика (Bash/Python), который одной командой ставит все зависимости (dnsmasq, nginx, python-libs) и разворачивает вашу систему.
     Финальная сборка проекта. Подготовка презентации или отчета (если это учебный проект). Фиксация всех известных ограничений (например, "для работы требуется отключить Secure Boot на клиентах"). Празднование завершения!
 
+
+
+## 11. error: key does not contain a section: get
+PS C:\Users\Admin> git config --global user.email
+254665687+bahaganiev@users.noreply.github.com
+PS C:\Users\Admin> git config --global user.name
+bahaganiev
