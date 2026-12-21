@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>PXE Deploy</title>
+<meta name="claude:search" content="Прототип веб-интерфейса PXE Deploy: система сетевой установки Windows и Linux в локальной сети. Вход по логину, таблица хостов со статусами, мастер новой установки, карточка хоста с SSH-терминалом, образы и пользователи. Синяя тема, демо-данные.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef3fb;--surf:#fff;--ink:#0f1e3a;--mute:#5b6b88;--line:#d6e0f0;--pri:#1f5fd6;--pri-ink:#fff;--soft:#e3edff;--ok:#12805c;--warn:#a86400;--err:#c2342b;--term:#0b1730;--termink:#bcd3ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1426;--surf:#111f3a;--ink:#e6eeff;--mute:#8fa3c7;--line:#223457;--pri:#5b92ff;--pri-ink:#06122a;--soft:#172b52;--ok:#4cd3a0;--warn:#f0b455;--err:#ff8077;--term:#050c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1426;--surf:#111f3a;--ink:#e6eeff;--mute:#8fa3c7;--line:#223457;--pri:#5b92ff;--pri-ink:#06122a;--soft:#172b52;--ok:#4cd3a0;--warn:#f0b455;--err:#ff8077;--term:#050c1b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.btn{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:500}
+.btn.d{color:var(--err)}
+input,select{width:100%;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:min(380px,100%);background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:28px}
+.lbox h1{margin:0 0 4px;font-size:24px}
+.err{color:var(--err);min-height:20px;font-size:13px;margin-top:10px}
+#app{display:none;grid-template-columns:210px 1fr;min-height:100vh}
+nav{background:var(--surf);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+nav b{font-size:18px;padding:0 10px 14px}
+nav button{text-align:left;background:none;border:0;border-radius:6px;padding:9px 10px;cursor:pointer;color:var(--mute)}
+nav button.on{background:var(--soft);color:var(--pri);font-weight:600}
+nav .who{margin-top:auto;font-size:13px;color:var(--mute);padding:10px}
+main{padding:24px;min-width:0}
+h2{margin:0 0 16px;font-size:22px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.bar input{max-width:280px}
+.sp{flex:1}
+.stats{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:120px}
+.stat b{font-size:22px;display:block}
+.tw{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute);font-size:13px}
+tr:last-child td{border:0}
+tbody tr.h{cursor:pointer}tbody tr.h:hover{background:var(--soft)}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.s0{color:var(--mute)}.s1{color:var(--warn)}.s2{color:var(--ok)}.s3{color:var(--err)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid div b{display:block;font-size:20px}
+.term{background:var(--term);color:var(--termink);border-radius:8px;padding:14px;height:230px;overflow:auto;white-space:pre-wrap}
+.trow{display:flex;gap:8px;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(5,12,27,.55);display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}
+.mb{background:var(--surf);border-radius:10px;padding:24px;width:min(460px,100%);border:1px solid var(--line)}
+.mb h3{margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.opts button{padding:12px 6px}.opts button.on{background:var(--soft);border-color:var(--pri);color:var(--pri);font-weight:600}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;display:none;z-index:30}
+@media(max-width:720px){#app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}nav b,nav .who{display:none}main{padding:16px}}
+</style>
+</head>
+<body>
+<section id="login"><form class="lbox" onsubmit="return false">
+<h1>PXE Deploy</h1><div style="color:var(--mute)">Войдите, чтобы установить свой образ</div>
+<label for="u">Логин</label><input id="u" autocomplete="username">
+<label for="p">Пароль</label><input id="p" type="password" autocomplete="current-password">
+<div class="err" id="le"></div>
+<button class="btn p" style="width:100%" id="lb">Войти</button>
+<div style="font-size:12px;color:var(--mute);margin-top:14px">Демо: admin / admin или ivanov / 1234</div>
+</form></section>
+
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+
+<div class="modal" id="modal"><div class="mb" id="mb"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var ST=["Ожидает","Устанавливается","Онлайн","Ошибка"];
+var users=[{l:"admin",n:"Администратор",r:"admin",img:"—"},{l:"ivanov",n:"Иван Иванов",r:"user",img:"Win11-ivanov.wim"},{l:"petrova",n:"Анна Петрова",r:"user",img:"Win11-petrova.wim"},{l:"sidorov",n:"Пётр Сидоров",r:"user",img:"Ubuntu-24.04-base"}];
+var pass={admin:"admin",ivanov:"1234"};
+var images=["Win11-ivanov.wim","Win11-petrova.wim","Ubuntu-24.04-base","Debian-12-base","Live-CD (SystemRescue)"];
+var hosts=[
+{mac:"08:00:27:4A:11:C2",name:"PC-lab1-01",ip:"192.168.10.21",os:"Windows 11",st:2,cpu:12,ram:41,u:"ivanov"},
+{mac:"08:00:27:4A:11:C3",name:"PC-lab1-02",ip:"—",os:"—",st:0,cpu:0,ram:0,u:""},
+{mac:"08:00:27:4A:11:D7",name:"PC-lab1-03",ip:"192.168.10.23",os:"Ubuntu 24.04",st:1,cpu:0,ram:0,u:"sidorov",pr:45},
+{mac:"08:00:27:4A:12:01",name:"PC-lab2-01",ip:"192.168.10.31",os:"Windows 11",st:2,cpu:27,ram:58,u:"petrova"},
+{mac:"08:00:27:4A:12:09",name:"PC-lab2-02",ip:"—",os:"Windows 11",st:3,cpu:0,ram:0,u:"petrova"}];
+var me=null,view="hosts",cur=null,q="";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2400)}
+function login(){var l=$("u").value.trim(),p=$("p").value,us=users.filter(function(x){return x.l===l})[0];
+ if(!us||pass[l]!==p){$("le").textContent="Неверный логин или пароль. Проверьте раскладку и попробуйте снова.";return}
+ me=us;$("login").style.display="none";$("app").style.display="grid";view=me.r==="admin"?"hosts":"my";nav();render()}
+$("lb").onclick=login;$("p").onkeydown=function(e){if(e.key==="Enter")login()};
+function nav(){var a=me.r==="admin",items=a?[["hosts","Хосты"],["images","Образы и пользователи"],["log","Журнал"]]:[["my","Мой образ"]];
+ $("nav").innerHTML="<b>PXE Deploy</b>"+items.map(function(i){return '<button class="'+(view===i[0]?"on":"")+'" data-v="'+i[0]+'">'+i[1]+"</button>"}).join("")+'<div class="who">'+esc(me.n)+'<br><button id="out" style="padding:4px 0">Выйти</button></div>';
+ [].forEach.call($("nav").querySelectorAll("[data-v]"),function(b){b.onclick=function(){view=b.dataset.v;cur=null;nav();render()}});
+ $("out").onclick=function(){me=null;$("app").style.display="none";$("login").style.display="grid";$("p").value="";$("le").textContent=""}}
+function tag(s){return '<span class="tag s'+s+'">'+ST[s]+"</span>"}
+function render(){var m=$("main");
+ if(cur!==null){return card(m)}
+ if(view==="hosts"){var f=hosts.filter(function(h){return (h.name+h.mac+h.ip).toLowerCase().indexOf(q)>-1});
+  var c=[0,0,0,0];hosts.forEach(function(h){c[h.st]++});
+  m.innerHTML='<h2>Хосты</h2><div class="stats">'+ST.map(function(s,i){return '<div class="stat"><b class="s'+i+'">'+c[i]+"</b>"+s+"</div>"}).join("")+'</div><div class="bar"><input id="q" placeholder="Поиск по имени, MAC или IP" value="'+esc(q)+'"><span class="sp"></span><button class="btn p" id="add">Новая установка</button></div><div class="tw"><table><thead><tr><th>Имя</th><th>MAC</th><th>IP</th><th>ОС</th><th>Пользователь</th><th>Статус</th></tr></thead><tbody>'+
+  (f.length?f.map(function(h){var i=hosts.indexOf(h);return '<tr class="h" data-i="'+i+'"><td>'+esc(h.name)+'</td><td class="mono">'+h.mac+'</td><td class="mono">'+h.ip+"</td><td>"+h.os+"</td><td>"+(h.u||"—")+"</td><td>"+tag(h.st)+(h.pr?" "+h.pr+"%":"")+"</td></tr>"}).join(""):'<tr><td colspan="6">Хосты не найдены. Измените запрос или добавьте новый хост.</td></tr>')+"</tbody></table></div>";
+  $("q").oninput=function(e){q=e.target.value.toLowerCase();var p=e.target.selectionStart;render();$("q").focus();$("q").setSelectionRange(p,p)};
+  $("add").onclick=function(){wizard()};
+  [].forEach.call(m.querySelectorAll("tr.h"),function(r){r.onclick=function(){cur=+r.dataset.i;render()}})}
+ else if(view==="images"){m.innerHTML='<h2>Образы и пользователи</h2><div class="tw"><table><thead><tr><th>Логин</th><th>Имя</th><th>Роль</th><th>Образ NTLite</th></tr></thead><tbody>'+users.map(function(u,i){return "<tr><td>"+u.l+"</td><td>"+esc(u.n)+"</td><td>"+(u.r==="admin"?"Админ":"Пользователь")+'</td><td><select data-u="'+i+'">'+['—'].concat(images).map(function(x){return "<option"+(x===u.img?" selected":"")+">"+x+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</tbody></table></div>";
+  [].forEach.call(m.querySelectorAll("select"),function(s){s.onchange=function(){users[+s.dataset.u].img=s.value;toast("Образ назначен")}})}
+ else if(view==="log"){m.innerHTML='<h2>Журнал действий</h2><div class="card mono">'+logs.map(esc).join("<br>")+"</div>"}
+ else{m.innerHTML='<h2>Мой образ</h2><div class="card"><div style="color:var(--mute)">Образ, назначенный вам</div><h3 style="margin:4px 0 14px">'+esc(me.img)+'</h3><button class="btn p" id="go">Установить на этот компьютер</button><p style="color:var(--mute);margin-bottom:0">Перезагрузите компьютер и выберите загрузку по сети (PXE). Установка начнётся сама, данные на диске будут стёрты.</p></div>';
+  $("go").onclick=function(){log("Запрос установки «"+me.img+"» от "+me.l);toast("Задача создана. Перезагрузите компьютер.")}}}
+var logs=["2026-12-19 09:12 admin назначил Win11-ivanov.wim пользователю ivanov","2026-12-19 09:40 PC-lab1-03: старт установки Ubuntu 24.04"];
+function log(t){var d=new Date();logs.unshift(d.toISOString().slice(0,16).replace("T"," ")+" "+t)}
+function card(m){var h=hosts[cur];
+ m.innerHTML='<div class="bar"><button class="btn" id="bk">Назад</button><h2 style="margin:0">'+esc(h.name)+"</h2>"+tag(h.st)+'<span class="sp"></span><button class="btn" id="rb">Перезагрузить</button><button class="btn d" id="rp">Сбросить PXE</button></div><div class="card"><div class="grid"><div>MAC<b class="mono">'+h.mac+"</b></div><div>IP<b class=\"mono\">"+h.ip+"</b></div><div>ОС<b>"+h.os+"</b></div><div>CPU<b>"+(h.st===2?h.cpu+"%":"—")+"</b></div><div>RAM<b>"+(h.st===2?h.ram+"%":"—")+'</b></div></div></div><div class="card"><b>Терминал SSH</b> <span style="color:var(--mute)">(демо, команды не выполняются на реальных машинах)</span><div class="term mono" id="t"></div><div class="trow"><input class="mono" id="c" placeholder="uptime, hostname, df -h, systemctl status ssh"><button class="btn p" id="r">Выполнить</button></div></div>';
+ var t=$("t");t.textContent=h.st===2?"Подключено к "+h.ip+" по SSH\n":"Хост недоступен: SSH появится после установки ОС.\n";
+ var out={uptime:" 10:42:07 up 3 days, 2:11, 1 user, load average: 0.12",hostname:h.name,"df -h":"/dev/sda2  120G  34G  86G  29% /","systemctl status ssh":"● ssh.service - OpenBSD Secure Shell server\n   Active: active (running)"};
+ function run(){var c=$("c").value.trim();if(!c)return;t.textContent+="$ "+c+"\n"+(h.st===2?(out[c]||c+": команда не найдена в демо"):"нет соединения")+"\n";$("c").value="";t.scrollTop=t.scrollHeight}
+ $("r").onclick=run;$("c").onkeydown=function(e){if(e.key==="Enter")run()};
+ $("bk").onclick=function(){cur=null;render()};
+ $("rb").onclick=function(){log("Перезагрузка "+h.name);toast("Команда перезагрузки отправлена")};
+ $("rp").onclick=function(){h.st=0;h.os="—";h.ip="—";log("Сброс PXE-задачи "+h.name);toast("Задача сброшена");render()}}
+function wizard(){var st={mac:"",os:"Windows"};
+ $("mb").innerHTML='<h3>Новая установка</h3><label for="wm">MAC-адрес</label><input id="wm" class="mono" placeholder="08:00:27:AA:BB:CC"><label for="wn">Имя хоста</label><input id="wn" placeholder="PC-lab1-04"><label>Система</label><div class="opts"><button class="btn on" data-o="Windows">Windows</button><button class="btn" data-o="Linux">Linux</button><button class="btn" data-o="Live-CD">Live-CD</button></div><div class="err" id="we"></div><div class="bar" style="margin:8px 0 0"><span class="sp"></span><button class="btn" id="wc">Отмена</button><button class="btn p" id="ws">Запустить установку</button></div>';
+ $("modal").classList.add("on");
+ [].forEach.call($("mb").querySelectorAll("[data-o]"),function(b){b.onclick=function(){st.os=b.dataset.o;[].forEach.call($("mb").querySelectorAll("[data-o]"),function(x){x.classList.toggle("on",x===b)})}});
+ $("wc").onclick=function(){$("modal").classList.remove("on")};
+ $("ws").onclick=function(){var mac=$("wm").value.trim().toUpperCase();
+  if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac)){$("we").textContent="MAC указан неверно. Нужен формат 08:00:27:AA:BB:CC.";return}
+  hosts.unshift({mac:mac,name:$("wn").value.trim()||"PC-new",ip:"—",os:st.os,st:1,cpu:0,ram:0,u:"",pr:0});
+  log("Новая установка "+st.os+" для "+mac);$("modal").classList.remove("on");toast("Задача создана. Включите хост с загрузкой по сети.");render()}}
+$("modal").onclick=function(e){if(e.target===$("modal"))$("modal").classList.remove("on")};
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[Unit]
+Description=PXE Deploy backend (ASP.NET Core)
+After=network.target
+[Service]
+WorkingDirectory=/opt/pxe-deploy/publish
+ExecStart=/usr/bin/dotnet /opt/pxe-deploy/publish/PxeDeploy.dll
+Environment=PXE_URLS=http://127.0.0.1:8000
+Environment=PXE_SERVER=192.168.10.2
+Restart=always
+[Install]
+WantedBy=multi-user.target
