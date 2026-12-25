@@ -47,7 +47,7 @@ input[type=checkbox],input[type=radio]{width:20px;min-height:20px}
 .term{background:#14181F;color:#E6E9EE;font:13px/1.7 ui-monospace,Consolas,monospace;padding:16px;border-radius:12px;min-height:300px;max-height:420px;overflow:auto}
 .term input{background:none;border:0;color:#E6E9EE;padding:0;min-height:0;width:70%;font:inherit;outline:0}
 .pane[hidden]{display:none}
-.nav[hidden]{display:none}
+.nav[hidden],.nav a[hidden]{display:none}
 .login{max-width:380px;margin:10vh auto 0;display:flex;flex-direction:column;gap:16px}
 .err{color:#A32117;font-weight:500}
 .err[hidden]{display:none}
@@ -57,15 +57,78 @@ input[type=checkbox],input[type=radio]{width:20px;min-height:20px}
 .toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:14px 18px;border-radius:10px}
 .toast[hidden]{display:none}
 @media(max-width:760px){.app{flex-direction:column}.nav{width:auto;flex-direction:row;flex-wrap:wrap;padding:12px}.nav b{width:100%;padding:0 8px 8px}.main{padding:16px}}
+
+:root{--ink:#F3EEFF;--mut:#B7ABD9;--bg:#0F0A24;--line:#3A2F6B;--acc:#FF4FD8;--side:rgba(20,12,50,.85)}
+body{background:radial-gradient(1200px 600px at 80% -10%,#3b1d7a 0,transparent 60%),radial-gradient(900px 500px at 0 100%,#6b1f6e 0,transparent 55%),#0F0A24;background-attachment:fixed}
+.nav{border-right:1px solid var(--line)}
+.nav b{background:linear-gradient(90deg,#ff7ad9,#8f7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a.on{background:linear-gradient(90deg,#ff4fd855,#7a5cff55);color:#fff;box-shadow:inset 0 0 0 1px #ff7ad9}
+.card{background:rgba(34,22,78,.72);border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.btn{background:linear-gradient(90deg,#ff4fd8,#7a5cff);box-shadow:0 0 18px rgba(255,79,216,.45)}
+.btn.danger{background:#B42318;box-shadow:none}
+.btn2{background:transparent;color:var(--ink);border-color:#6a5bb5}
+input,select,textarea{background:#1B1240;color:var(--ink);border-color:#4B3C8F}
+.t td{border-color:#2D2360}.t th{border-color:var(--line)}
+.os label{border-color:#4B3C8F}.os label:has(input:checked){background:#2B1C66;border-color:#ff7ad9}
+.tabs button[aria-selected=true]{color:#fff}
+.ok{background:#12452E;color:#8CF0B8}.wr{background:#4A3300;color:#FFD27A}.er{background:#561813;color:#FFA9A0}.in{background:#1B2F75;color:#A9C2FF}
+.err{color:#FF9A92}
+.toast{background:#2B1C66;border:1px solid #ff7ad9}
+.mascot{width:150px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(255,79,216,.5))}
+.ok-box{background:#12452E;color:#CFFBE2;border-radius:8px;padding:12px}
+.ok-box[hidden]{display:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff9,transparent),radial-gradient(1px 1px at 90px 120px,#ffd6f6bb,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#c8b6ffbb,transparent),radial-gradient(1px 1px at 130px 170px,#fff8,transparent);background-size:200px 200px}
+.app{position:relative;z-index:1}
+.modal{z-index:50}.toast{z-index:60}
+h1{background:linear-gradient(90deg,#fff,#ffb3ec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{backdrop-filter:blur(6px);border-radius:16px}
+.t tbody tr:hover{background:rgba(122,92,255,.15)}
+.mascot{width:150px;height:165px;animation:fl 4s ease-in-out infinite}
+.mini{position:fixed;left:0;top:0;width:84px;height:92px;z-index:40;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 10px rgba(122,92,255,.6))}
+.say{position:fixed;left:0;top:0;max-width:240px;background:#fff;color:#14181F;padding:10px 14px;border-radius:14px;font-weight:500;z-index:41;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .2s}
+.say.on{opacity:1}.say.mad{background:#FFDADA;color:#8A0E0E;font-weight:700}
+.mini.mad{filter:drop-shadow(0 0 14px #ff2a2a) hue-rotate(130deg) saturate(1.8);animation:sh .12s linear infinite}
+@keyframes sh{0%,100%{translate:-3px 0}50%{translate:3px -2px}}
+@media(prefers-reduced-motion:reduce){.mini.mad{animation:none}}
+.duo{display:flex;justify-content:center;gap:8px}
+.duo .mascot{width:120px;height:132px;margin:0}
+.duo .mascot+.mascot{animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad9"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3ff"/><stop offset="1" stop-color="#8fa0ff"/></linearGradient>
+<radialGradient id="ig" cx=".5" cy=".35"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#4a2fd0"/></radialGradient></defs>
+<symbol id="mage" viewBox="0 0 200 220">
+<circle cx="100" cy="112" r="94" fill="#7a5cff" opacity=".14"/>
+<path d="M24 112C12 30 68 2 100 4S188 30 176 112C182 162 168 202 148 216H52C32 202 18 162 24 112Z" fill="url(#mg)"/>
+<path d="M50 220C50 178 70 162 100 158S150 178 150 220Z" fill="#1a1f4d"/>
+<path d="M76 154L100 194 124 154V148H76Z" fill="#10143a"/><path d="M100 194V220" stroke="#ffd27a" stroke-width="3"/>
+<circle cx="72" cy="198" r="3" fill="#ffd27a"/><circle cx="128" cy="198" r="3" fill="#ffd27a"/><path d="M62 180l6 6M138 180l-6 6" stroke="#ffd27a" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="91" y="146" width="18" height="18" fill="#DDB9A3"/>
+<path d="M61 96C61 70 80 62 100 62S139 70 139 96C139 126 124 152 100 158 76 152 61 126 61 96Z" fill="#F1D3BF"/>
+<path d="M60 100C48 46 76 32 100 32S152 46 140 100C136 84 130 74 120 78 114 66 104 74 100 68 96 74 86 66 80 78 70 74 64 84 60 100Z" fill="url(#mg)"/>
+<path d="M100 34Q95 54 100 68M84 40Q82 56 86 68M116 40Q118 56 114 68" stroke="#8fa0ff" stroke-width="1.6" fill="none" opacity=".6"/>
+<path d="M60 100C48 128 52 156 64 168 62 144 64 122 72 102Z" fill="url(#mg)"/><path d="M140 100C152 128 148 156 136 168 138 144 136 122 128 102Z" fill="url(#mg)"/>
+<path d="M68 97Q80 92 93 95M107 95Q120 92 132 97" stroke="#0a0a0a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M71 108Q80 102 90 107Q81 112 71 108ZM129 108Q120 102 110 107Q119 112 129 108Z" fill="#fff"/>
+<circle cx="80.5" cy="107" r="3.7" fill="#3b2a24"/><circle cx="119.5" cy="107" r="3.7" fill="#3b2a24"/>
+<circle cx="80.5" cy="107" r="1.6" fill="#0d0907"/><circle cx="119.5" cy="107" r="1.6" fill="#0d0907"/>
+<circle cx="79.3" cy="105.8" r=".9" fill="#fff"/><circle cx="118.3" cy="105.8" r=".9" fill="#fff"/>
+<path d="M69 108Q80 100 92 106M131 108Q120 100 108 106" stroke="#2a1c18" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M100 112Q96 122 102 123" stroke="#c48f7c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M91 135Q100 140 109 135" stroke="#a85a5a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</symbol></svg>
 <div class="app">
 <nav class="nav" aria-label="Разделы">
   <b>PXE Deploy</b>
-  <a data-v="hosts" tabindex="0" role="link">Хосты</a>
-  <a data-v="install" tabindex="0" role="link">Новая установка</a>
-  <a data-v="host" tabindex="0" role="link">Карточка хоста</a>
+  <a data-v="hosts" data-role="admin" tabindex="0" role="link">Хосты</a>
+  <a data-v="images" data-role="admin" tabindex="0" role="link">Образы и пользователи</a>
+  <a data-v="my" data-role="user" tabindex="0" role="link">Мой образ</a>
+  <a data-v="install" data-role="admin" tabindex="0" role="link">Новая установка</a>
+  <a data-v="host" data-role="admin" tabindex="0" role="link">Карточка хоста</a>
   <a data-out="1" tabindex="0" role="link" style="margin-top:auto">Выйти</a>
 </nav>
 <main class="main">
@@ -73,14 +136,46 @@ input[type=checkbox],input[type=radio]{width:20px;min-height:20px}
 <!-- Экран 0: вход -->
 <section class="view" id="v-login" hidden>
   <form class="card login" id="lf" novalidate>
-    <b style="font-size:22px">Вход в PXE Deploy</b>
+    <svg class="mascot" aria-hidden="true"><use href="#mage"/></svg>
+    <b style="font-size:22px;text-align:center">Добро пожаловать. Войди, и Лунар найдёт твой образ</b>
     <div class="m">Войдите, чтобы управлять установкой и хостами</div>
     <div><label for="lu">Логин</label><input id="lu" autocomplete="username"></div>
     <div><label for="lp">Пароль</label><input id="lp" type="password" autocomplete="current-password"></div>
     <div class="err" id="le" role="alert" hidden>Неверный логин или пароль</div>
     <button class="btn" type="submit">Войти</button>
-    <div class="m">Демо-доступ: admin / admin123</div>
+    <div class="m">Демо: admin / admin123 (администратор) или ivan / ivan123 (пользователь)</div>
   </form>
+</section>
+
+<!-- Экран: мой образ (пользователь) -->
+<section class="view" id="v-my" hidden>
+  <div class="top"><div><h1>Мой образ</h1><div class="m" id="my-user"></div></div></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+    <svg class="mascot" aria-hidden="true"><use href="#mage"/></svg>
+    <b id="my-img" style="font-size:20px"></b><div class="m" id="my-desc"></div>
+    <div class="row"><div><div class="m">Размер</div><div id="my-size"></div></div><div><div class="m">Собран в</div><div>NTLite</div></div></div>
+    <button class="btn" id="my-go">Установить на этот компьютер</button>
+    <div class="m">Компьютер перезагрузится и загрузится по сети. Все данные на диске будут удалены.</div>
+  </div>
+</section>
+
+<!-- Экран: образы и пользователи (администратор) -->
+<section class="view" id="v-images" hidden>
+  <div class="top"><div style="display:flex;align-items:center;gap:16px"><svg class="mascot" style="width:96px;height:106px;margin:0" aria-hidden="true"><use href="#mage"/></svg><div><h1>Образы и пользователи</h1><div class="m">Назначьте каждому человеку его образ</div></div></div>
+  <button class="btn" id="up">Загрузить образ из NTLite</button></div>
+  <div class="card sc"><table class="t"><thead><tr><th>Логин</th><th>Роль</th><th>Назначенный образ</th></tr></thead><tbody id="urows"></tbody></table></div>
+  <form class="card" id="adduser" novalidate style="display:flex;flex-direction:column;gap:14px">
+    <b>Добавить нового человека</b>
+    <div class="row">
+      <div><label for="nlg">Логин</label><input id="nlg" autocomplete="off" placeholder="например, maria"></div>
+      <div><label for="npw">Временный пароль</label><input id="npw" autocomplete="off"></div>
+      <div><label for="nimg">Образ</label><select id="nimg"></select></div>
+    </div>
+    <div class="row" style="align-items:center"><button class="btn2" type="button" id="gen">Сгенерировать пароль</button><button class="btn" type="submit">Добавить человека</button></div>
+    <div class="err" id="nerr" role="alert" hidden></div>
+    <div class="ok-box" id="nok" hidden></div>
+  </form>
+  <div class="card"><b>Загруженные образы</b><div id="ilist" class="m" style="margin-top:8px"></div></div>
 </section>
 
 <!-- Экран 1: хосты -->
@@ -161,6 +256,8 @@ input[type=checkbox],input[type=radio]{width:20px;min-height:20px}
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<svg class="mini" id="mini" aria-hidden="true"><use href="#mage"/></svg>
+<div class="say" id="say" role="status" aria-live="polite"></div>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const hosts = [
@@ -170,16 +267,30 @@ const hosts = [
   {n:'pc-lab-03', ip:'192.168.1.63', mac:'52:54:00:a1:10:13', os:'Windows Server 2022', st:'Ошибка загрузки', c:'er', ssh:'Нет'},
   {n:'pc-lab-04', ip:'192.168.1.64', mac:'52:54:00:a1:10:14', os:'Ubuntu 24.04', st:'Ждёт PXE-загрузки', c:'wr', ssh:'Нет'}
 ];
-let current = hosts[0], onOk = null, timer, authed = false;
+const images = [
+  {n:'Win11-Бухгалтерия', size:'4,1 ГБ', d:'Windows 11 Pro без лишних компонентов, офисный пакет и учётные программы'},
+  {n:'Win10-Дизайн', size:'5,3 ГБ', d:'Windows 10 Pro, драйверы видеокарты и набор графических программ'},
+  {n:'Win11-Лаборатория', size:'3,8 ГБ', d:'Windows 11 Pro, минимальная сборка для учебных компьютеров'}
+];
+const users = [
+  {u:'admin', p:'admin123', role:'admin'},
+  {u:'ivan', p:'ivan123', role:'user', img:0},
+  {u:'anna', p:'anna123', role:'user', img:1}
+];
+let me = null, current = hosts[0], onOk = null, timer, authed = false;
 
 function show(v){
   if(!authed) v = 'login';
+  if(me && me.role === 'user' && !['my','login'].includes(v)) v = 'my';
+  if(me && me.role === 'admin' && v === 'my') v = 'hosts';
   $('.nav').hidden = v === 'login';
+  $$('.nav a[data-role]').forEach(a => a.hidden = !me || a.dataset.role !== me.role);
   $$('.view').forEach(e => e.hidden = e.id !== 'v-' + v);
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  sayView(v);
 }
 function toast(t){ const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(timer); timer = setTimeout(() => e.hidden = true, 3000); }
-function ask(title, text, ok){ $('#m-title').textContent = title; $('#m-text').textContent = text; onOk = ok; $('#modal').hidden = false; $('#m-ok').focus(); }
+function ask(title, text, ok){ say('Ты точно уверен? Назад дороги нет.'); $('#m-title').textContent = title; $('#m-text').textContent = text; onOk = ok; $('#modal').hidden = false; $('#m-ok').focus(); }
 function closeModal(){ $('#modal').hidden = true; }
 function openHost(h){
   current = h; $('#h-name').textContent = h.n; $('#t-host').textContent = h.n;
@@ -218,13 +329,13 @@ document.addEventListener('click', e => {
   if(t.dataset.open) openHost(hosts[t.dataset.open]);
   if(t.dataset.tab) tab(t.dataset.tab);
   if(t.dataset.v) show(t.dataset.v);
-  if(t.dataset.out){ authed = false; show('login'); }
+  if(t.dataset.out){ authed = false; me = null; show('login'); }
 });
 $$('.nav a').forEach(a => a.addEventListener('keydown', e => { if(e.key === 'Enter') a.click(); }));
 $('#v-install').addEventListener('input', summary);
 $('#start').onclick = () => ask('Запустить установку?', 'Хост ' + $('#hn').value + ': ' + $('#sum-os').textContent + '. Диск будет полностью очищен.',
   () => { toast('Установка запущена. Ждём загрузку хоста по PXE'); show('hosts'); });
-$('#reboot').onclick = () => toast('Команда перезагрузки отправлена на ' + current.n);
+$('#reboot').onclick = () => { toast('Команда перезагрузки отправлена на ' + current.n); say('Перезагружаю! Держись.'); };
 $('#reinstall').onclick = () => ask('Переустановить ОС?', 'Все данные на ' + current.n + ' будут удалены.', () => toast('Переустановка ' + current.n + ' запущена'));
 $('#m-cancel').onclick = closeModal;
 $('#m-ok').onclick = () => { closeModal(); onOk && onOk(); };
@@ -232,11 +343,91 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal();
 
 $('#lf').onsubmit = e => {
   e.preventDefault();
-  if($('#lu').value === 'admin' && $('#lp').value === 'admin123'){
-    authed = true; $('#le').hidden = true; $('#lp').value = ''; show('hosts'); toast('Вы вошли как admin');
-  } else $('#le').hidden = false;
+  const u = users.find(x => x.u === $('#lu').value.trim().toLowerCase() && x.p === $('#lp').value);
+  if(u){
+    me = u; authed = true; $('#le').hidden = true; $('#lp').value = '';
+    if(u.role === 'user'){
+      const i = images[u.img];
+      $('#my-user').textContent = 'Вы вошли как ' + u.u; $('#my-img').textContent = i.n; $('#my-desc').textContent = i.d; $('#my-size').textContent = i.size;
+    }
+    fails = 0; show(u.role === 'admin' ? 'hosts' : 'my'); toast('Вы вошли как ' + u.u); say('Ну наконец-то, ' + u.u + '! Добро пожаловать.');
+  } else { $('#le').hidden = false; fail(); }
 };
-renderRows(); summary(); show('login');
+function renderUsers(){
+  $('#urows').innerHTML = users.filter(u => u.role === 'user').map((u, k) => `<tr><td>${u.u}</td><td>Пользователь</td><td>
+    <select data-u="${u.u}" aria-label="Образ для ${u.u}">${images.map((i, n) => `<option value="${n}"${n === u.img ? ' selected' : ''}>${i.n}</option>`).join('')}</select></td></tr>`).join('');
+  $('#ilist').textContent = images.map(i => i.n + ' (' + i.size + ')').join(', ');
+}
+document.addEventListener('change', e => {
+  if(e.target.dataset.u){ users.find(x => x.u === e.target.dataset.u).img = +e.target.value; toast('Образ назначен: ' + e.target.dataset.u); }
+});
+$('#up').onclick = () => toast('Демо: здесь загружается WIM или ISO, собранный в NTLite');
+$('#my-go').onclick = () => ask('Установить образ?', 'Компьютер перезагрузится по сети и установит «' + images[me.img].n + '». Данные на диске будут удалены.', () => toast('Готово. Перезагрузите компьютер и выберите загрузку по сети'));
+function fillImg(){ $('#nimg').innerHTML = images.map((i, n) => `<option value="${n}">${i.n}</option>`).join(''); }
+$('#gen').onclick = () => {
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', a = new Uint32Array(12);
+  crypto.getRandomValues(a); $('#npw').value = [...a].map(x => c[x % c.length]).join('');
+};
+$('#adduser').onsubmit = e => {
+  e.preventDefault();
+  const login = $('#nlg').value.trim().toLowerCase(), pw = $('#npw').value, er = $('#nerr'), ok = $('#nok');
+  ok.hidden = true;
+  const bad = !/^[a-z0-9._-]{3,32}$/.test(login) ? 'Логин: 3–32 символа, латиница, цифры и . _ -'
+    : users.some(x => x.u === login) ? 'Такой логин уже есть'
+    : pw.length < 8 ? 'Пароль должен быть не короче 8 символов' : '';
+  er.textContent = bad; er.hidden = !bad;
+  if(bad){ say('Так не пойдёт: ' + bad, 'mad'); return; }
+  users.push({u: login, p: pw, role: 'user', img: +$('#nimg').value});
+  renderUsers(); fillImg();
+  ok.textContent = 'Добавлено. Передайте человеку: логин ' + login + ', пароль ' + pw + '. Пароль показан один раз.';
+  ok.hidden = false; $('#nlg').value = ''; $('#npw').value = ''; toast('Человек добавлен: ' + login); say('Новый человек! Не забудь передать ему пароль.');
+};
+let fails = 0, lastMove = Date.now(), lastSay = 0, shakeAcc = 0, shakeCool = 0, sayT, madT, curView = 'login';
+function say(t, mood = '', ms = 4200){
+  const b = $('#say'), m = $('#mini');
+  b.textContent = t; b.className = 'say on' + (mood ? ' ' + mood : '');
+  lastSay = Date.now(); clearTimeout(sayT); sayT = setTimeout(() => b.classList.remove('on'), ms);
+  if(mood === 'mad'){ m.classList.add('mad'); clearTimeout(madT); madT = setTimeout(() => m.classList.remove('mad'), 4000); }
+}
+const hello = {login:'Привет! Кто тут? Введи логин и пароль.', hosts:'Вот твои хосты. Ничего не сломай, ладно?', install:'Какую систему ставим?',
+  host:'Только не жми «Переустановить» просто так!', images:'Кого добавим сегодня?', my:'Вот твой образ. Будешь ставить?'};
+const qs = {login:['Пароль не забыл?','Ты вообще кто такой?'], hosts:['Почему у pc-lab-03 ошибка? Посмотришь?','Сколько хостов ещё без SSH?'],
+  install:['SSH включаем? Лучше включить.','Диск точно можно стирать?'], host:['Терминал открывал? Там интересно.','Может, перезагрузить?'],
+  images:['Пароль новому человеку уже придумал?','Образ из NTLite загрузил?'], my:['Компьютер подключён к сети кабелем?','Данные сохранил? Диск сотрётся!']};
+const sleepy = ['Ты там уснул?','Эй! Подвигай курсор, мне скучно.','Алло? Есть кто живой?'];
+function sayView(v){ curView = v; say(hello[v] || ''); }
+function fail(){
+  fails++;
+  if(!$('#lu').value.trim() && !$('#lp').value) return say('Поля пустые. Ты меня проверяешь?');
+  if(fails === 1) say('Хм… логин или пароль не тот. Попробуй ещё раз.');
+  else if(fails === 2) say('Серьёзно? Проверь раскладку клавиатуры!');
+  else if(fails === 3) say('Я начинаю злиться…', 'mad');
+  else if(fails === 4) say('Это уже наглость! Подсказка под формой, читать умеешь?', 'mad');
+  else say('ХВАТИТ! Я СЕЙЧАС ВСЁ ЗАБЛОКИРУЮ! (шучу… пока)', 'mad', 5000);
+}
+setInterval(() => {
+  if(!$('#modal').hidden || Date.now() - lastSay < 9000) return;
+  const pool = Date.now() - lastMove > 20000 ? sleepy : (qs[curView] || qs.login);
+  say(pool[Math.floor(Math.random() * pool.length)]);
+}, 15000);
+let mx = innerWidth - 110, my = innerHeight - 120, px = mx, py = my;
+const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointermove', e => {
+  mx = Math.min(e.clientX + 18, innerWidth - 90); my = Math.min(e.clientY + 18, innerHeight - 98);
+  lastMove = Date.now(); shakeAcc = shakeAcc * .95 + Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
+  if(shakeAcc > 1300 && Date.now() > shakeCool){ shakeCool = Date.now() + 15000; shakeAcc = 0; say('Эй, не тряси так, голова кружится!', 'mad'); }
+});
+(function fly(){
+  const f = instant ? 1 : .12;
+  px += (mx - px) * f; py += (my - py) * f;
+  const tilt = Math.max(-20, Math.min(20, (mx - px) * .4));
+  $('#mini').style.transform = `translate(${px}px,${py}px) rotate(${tilt}deg)`;
+  const b = $('#say'), w = b.offsetWidth, h = b.offsetHeight;
+  const bx = Math.max(8, Math.min(px + 42 - w / 2, innerWidth - w - 8)); let by = py - h - 10; if(by < 8) by = py + 100;
+  b.style.transform = `translate(${bx}px,${by}px)`;
+  requestAnimationFrame(fly);
+})();
+renderUsers(); fillImg(); renderRows(); summary(); show('login');
 </script>
 </body>
 </html>
